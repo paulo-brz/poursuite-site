@@ -80,6 +80,23 @@ pts.forEach((a, i) => {
     </div>
   </section>
 
+  {
+    lang === 'pt' && (
+      <section class="lawyers" aria-labelledby="advogados">
+        <div class="wrap lawyers__inner">
+          <div>
+            <h2 id="advogados">É advogado?</h2>
+            <p>
+              Seus honorários de sucumbência ainda não cobrados podem virar dinheiro: venda à vista ou recupere em
+              parceria, com 30% só no êxito.
+            </p>
+          </div>
+          <a class="btn lawyers__btn" href="/honorarios-de-sucumbencia/">Ver como funciona</a>
+        </div>
+      </section>
+    )
+  }
+
   <section class="section section--mist insight" aria-labelledby="insight">
     <div class="wrap split">
       <h2 id="insight" class="insight__title">{h.insightTitle}</h2>
@@ -160,6 +177,43 @@ pts.forEach((a, i) => {
 </Base>
 
 <style>
+  .lawyers {
+    background: var(--teal);
+    color: var(--ink);
+    padding-block: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+  .lawyers__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 3rem;
+  }
+  .lawyers h2 {
+    font-size: var(--step-2);
+    color: var(--ink);
+  }
+  .lawyers p {
+    margin-top: 0.35rem;
+    max-width: 44rem;
+    font-weight: 500;
+  }
+  .lawyers__btn {
+    flex: none;
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--white);
+  }
+  .lawyers__btn:hover {
+    background: var(--white);
+    border-color: var(--white);
+    color: var(--ink);
+  }
+  @media (max-width: 760px) {
+    .lawyers__inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
   .hero {
     position: relative;
     padding-block: clamp(3.5rem, 7vw, 6rem) clamp(4rem, 8vw, 6.5rem);

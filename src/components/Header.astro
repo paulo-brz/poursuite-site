@@ -58,6 +58,18 @@ const inServices = servicePaths.includes(current);
             </li>
           )
         }
+        {
+          lang === 'pt' && (
+            <li class="nav__item">
+              <a
+                class:list={['nav__link', { 'is-active': current.startsWith('/honorarios-de-sucumbencia/') }]}
+                href="/honorarios-de-sucumbencia/"
+              >
+                Para advogados
+              </a>
+            </li>
+          )
+        }
         <li class="nav__item nav__item--cta">
           <a class="btn nav__cta" href={pathFor('contact', lang)}>{ui.contact}</a>
         </li>

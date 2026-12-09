@@ -72,6 +72,18 @@ const jsonLd = [
           ))
         }
         {
+          lang === 'pt' && (key === 'acquisition' || key === 'recovery') && (
+            <div class="reading reading--lawyers">
+              <h2>É advogado?</h2>
+              <p>
+                Para honorários de sucumbência ainda não cobrados, temos uma página própria: venda à vista ou recuperação
+                em parceria, com 30% só no êxito.{' '}
+                <a href="/honorarios-de-sucumbencia/">Ver honorários de sucumbência</a>
+              </p>
+            </div>
+          )
+        }
+        {
           reading.length > 0 && (
             <div class="reading">
               <h2>Para ler mais</h2>
@@ -188,6 +200,13 @@ const jsonLd = [
     margin: 0 0 0.5rem;
   }
   .reading ul {
+    margin: 0;
+  }
+  .reading--lawyers {
+    background: var(--mist);
+    border-left: 3px solid var(--teal);
+  }
+  .reading--lawyers p {
     margin: 0;
   }
   .others {

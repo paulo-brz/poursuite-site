@@ -22,6 +22,7 @@ const year = new Date().getFullYear();
       <h2 class="col__title">{ui.footerServices}</h2>
       <ul>
         {SERVICE_KEYS.map((k) => <li><a href={pathFor(k, lang)}>{c.services[k].name}</a></li>)}
+        {lang === 'pt' && <li><a href="/honorarios-de-sucumbencia/">Honorários de sucumbência</a></li>}
       </ul>
     </nav>
 

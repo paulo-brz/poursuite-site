@@ -1,6 +1,6 @@
 # Plano editorial da seção Conteúdos
 
-Em dezembro de 2026 foram publicados de uma vez 10 artigos desta lista, com datas espaçadas entre agosto e dezembro. Não há publicação agendada; os temas que ainda não têm arquivo em `src/articles/` ficam como reserva para os próximos artigos.
+Lista de temas e regras de redação. Os temas que ainda não têm arquivo em `src/articles/` ficam como reserva para os próximos artigos.
 
 ## Regras de conteúdo
 

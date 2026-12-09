@@ -1,6 +1,6 @@
 # Plano editorial da seção Conteúdos
 
-Uma tarefa agendada publica **um artigo novo a cada 3 dias** até a seção chegar a **20 artigos** (contando os 2 que já existiam em novembro de 2026). Cada execução pega o **primeiro tema da lista abaixo cujo arquivo ainda não existe** em `src/articles/`.
+Em dezembro de 2026 foram publicados de uma vez 10 artigos desta lista, com datas espaçadas entre agosto e dezembro. Não há publicação agendada; os temas que ainda não têm arquivo em `src/articles/` ficam como reserva para os próximos artigos.
 
 ## Regras de conteúdo
 
@@ -34,4 +34,3 @@ Uma tarefa agendada publica **um artigo novo a cada 3 dias** até a seção cheg
 | 17 | medidas-atipicas-cnh-passaporte | Medidas atípicas na execução: suspensão de CNH e passaporte | recovery |
 | 18 | dividas-do-falecido-espolio-e-herdeiros | Dívidas de quem morreu: como cobrar do espólio e dos herdeiros | investigation |
 
-Quando a seção chegar a 20 artigos, a tarefa agendada para de publicar.

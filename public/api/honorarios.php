@@ -45,6 +45,7 @@ $volume = field('volume', 40);
 $processo = field('processo', 30);
 $valor = field('valor', 40);
 $fase = field('fase', 120);
+$transito = field('transito', 20);
 $tipo = field('tipo_devedor', 40);
 $devedor = field('devedor', 160);
 $obs = field('observacoes', 3000, true);
@@ -57,7 +58,7 @@ $consent = ($_POST['consent'] ?? '') === 'yes';
 
 $digits = preg_replace('/\D/', '', $processo);
 if (
-    strlen($digits) !== 20 || $valor === '' || $fase === '' || $tipo === '' || $modalidade === ''
+    strlen($digits) !== 20 || $valor === '' || $fase === '' || $transito === '' || $tipo === '' || $modalidade === ''
     || $name === '' || $oab === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || !$consent
 ) {
     reply(false, 422);
@@ -72,7 +73,8 @@ $body = "Novo envio pela página de honorários de sucumbência\n\n"
     . ($lote ? "CARTEIRA (pedir a planilha completa na resposta)\n" : "PROCESSO\n")
     . ($lote ? "Processo de exemplo: $cnj\n" : "Número: $cnj\n")
     . ($lote ? "Valor total aproximado: $valor\n" : "Valor aproximado: $valor\n")
-    . "Fase: $fase\n\n"
+    . "Fase: $fase\n"
+    . "Trânsito em julgado (aprox.): $transito\n\n"
     . "DEVEDOR\n"
     . "Tipo: $tipo\n"
     . "Nome: " . ($devedor ?: '-') . "\n\n"

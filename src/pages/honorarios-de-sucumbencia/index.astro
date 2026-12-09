@@ -39,7 +39,7 @@ const faq: FaqItem[] = [
   },
   {
     q: 'Que honorários vocês analisam?',
-    a: 'Honorários fixados em sentença ou acórdão contra pessoas físicas ou empresas, com ou sem cumprimento de sentença iniciado, inclusive depois de tentativas de penhora sem sucesso ou com a exigibilidade suspensa por justiça gratuita. Créditos contra o poder público são avaliados caso a caso.',
+    a: 'Honorários fixados em sentença ou acórdão contra pessoas físicas ou empresas, cuja cobrança ainda não começou, inclusive quando o devedor tem justiça gratuita. Como o prazo para cobrar é de 5 anos a partir do trânsito em julgado, quanto antes o envio, melhor. Créditos contra o poder público são avaliados caso a caso.',
   },
   {
     q: 'O devedor fica sabendo da análise?',
@@ -231,7 +231,7 @@ const steps = [
               </label>
             </div>
             <p class="lote-hint" data-lote hidden>
-              Informe um dos processos como exemplo e o valor total aproximado. Na resposta, pedimos a planilha completa.
+              Informe um dos processos como exemplo e o valor total aproximado. Na resposta, pedimos a planilha completa, só com honorários cuja cobrança ainda não começou.
             </p>
             <label class="field">
               <span data-label-proc>Número do processo</span>
@@ -256,12 +256,14 @@ const steps = [
               <select name="fase" required>
                 <option value="">Selecione</option>
                 <option>Honorários fixados, cobrança ainda não iniciada</option>
-                <option>Cumprimento de sentença em andamento</option>
-                <option>Penhora tentada sem sucesso</option>
-                <option>Processo suspenso ou arquivado por falta de bens</option>
                 <option>Devedor com justiça gratuita (cobrança suspensa)</option>
-                <option>Fases variadas (carteira)</option>
               </select>
+              <small>Por enquanto, analisamos apenas honorários cuja cobrança ainda não começou.</small>
+            </label>
+            <label class="field">
+              <span>Trânsito em julgado (mês e ano aproximados)</span>
+              <input type="text" name="transito" required placeholder="mm/aaaa" maxlength="20" inputmode="numeric" aria-describedby="transito-hint" />
+              <small id="transito-hint">Usamos para conferir o prazo de 5 anos para a cobrança.</small>
             </label>
           </fieldset>
 

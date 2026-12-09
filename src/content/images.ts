@@ -9,6 +9,7 @@ export type ImageKey =
   | 'duediligence'
   | 'foreign'
   | 'about'
+  | 'about-office'
   | 'art-cessao'
   | 'art-devedor';
 
@@ -20,6 +21,7 @@ export const IMAGE_SOURCES: Record<ImageKey, string> = {
   duediligence: 'https://unsplash.com/photos/QV5VoI18Ld8',
   foreign: 'https://unsplash.com/photos/NndKt2kF1L4',
   about: 'https://unsplash.com/photos/y-OydrG9JW4',
+  'about-office': 'https://unsplash.com/photos/io5clS15h9Q',
   'art-cessao': 'https://unsplash.com/photos/GJao3ZTX9gU',
   'art-devedor': 'https://unsplash.com/photos/FuFaLog6qN0',
 };
@@ -33,6 +35,7 @@ export const ALT: Record<Lang, Record<ImageKey, string>> = {
     duediligence: 'Calculadora, gráficos e planilhas de análise financeira sobre a mesa',
     foreign: 'Navio de carga com contêineres chegando ao porto',
     about: 'Prédios e área verde na zona oeste de São Paulo',
+    'about-office': 'Fachada de prédio de escritórios com andares iluminados à noite',
     'art-cessao': 'Assinatura de contrato com caneta-tinteiro',
     'art-devedor': 'Arquivo com processos antigos numerados',
   },
@@ -44,6 +47,7 @@ export const ALT: Record<Lang, Record<ImageKey, string>> = {
     duediligence: 'Calculator, charts and financial analysis papers on a desk',
     foreign: 'Container ship arriving at port',
     about: 'Buildings and green areas in the west of São Paulo',
+    'about-office': 'Office building facade with lit floors at night',
     'art-cessao': 'Signing a contract with a fountain pen',
     'art-devedor': 'Archive of old numbered case files',
   },
@@ -55,6 +59,7 @@ export const ALT: Record<Lang, Record<ImageKey, string>> = {
     duediligence: 'Calculadora, gráficos y papeles de análisis financiero sobre la mesa',
     foreign: 'Buque portacontenedores llegando al puerto',
     about: 'Edificios y zonas verdes en el oeste de São Paulo',
+    'about-office': 'Fachada de un edificio de oficinas con plantas iluminadas de noche',
     'art-cessao': 'Firma de un contrato con pluma estilográfica',
     'art-devedor': 'Archivo de expedientes antiguos numerados',
   },
@@ -66,6 +71,7 @@ export const ALT: Record<Lang, Record<ImageKey, string>> = {
     duediligence: 'Calculatrice, graphiques et documents d’analyse financière sur un bureau',
     foreign: 'Porte-conteneurs arrivant au port',
     about: 'Immeubles et espaces verts dans l’ouest de São Paulo',
+    'about-office': 'Façade d’un immeuble de bureaux aux étages éclairés la nuit',
     'art-cessao': 'Signature d’un contrat au stylo plume',
     'art-devedor': 'Archives de dossiers anciens numérotés',
   },
@@ -77,6 +83,7 @@ export const ALT: Record<Lang, Record<ImageKey, string>> = {
     duediligence: 'Calcolatrice, grafici e documenti di analisi finanziaria sulla scrivania',
     foreign: 'Nave portacontainer in arrivo al porto',
     about: 'Edifici e aree verdi nella zona ovest di San Paolo',
+    'about-office': 'Facciata di un edificio per uffici con piani illuminati di notte',
     'art-cessao': 'Firma di un contratto con la penna stilografica',
     'art-devedor': 'Archivio di vecchi fascicoli numerati',
   },

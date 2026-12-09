@@ -1,0 +1,1092 @@
+---
+// Página para advogados: venda ou recuperação em parceria de honorários de sucumbência.
+// Só em português (público brasileiro). O formulário envia para /api/honorarios.php.
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import { SITE, pathFor } from '../../i18n/routes';
+import { breadcrumb, faqPage, service } from '../../lib/schema';
+import type { Faq as FaqItem } from '../../content/types';
+
+const PATH = '/honorarios-de-sucumbencia/';
+const title = 'Honorários de sucumbência: venda ou recupere | Poursuite';
+const description =
+  'Advogado com honorários de sucumbência sem pagamento? Receba em até 5 dias uma proposta de compra do crédito ou de recuperação em parceria, só no êxito.';
+
+const faq: FaqItem[] = [
+  {
+    q: 'Posso vender meus honorários de sucumbência?',
+    a: 'Sim. Os honorários de sucumbência pertencem ao advogado (art. 23 do Estatuto da Advocacia) e podem ser cedidos como qualquer outro crédito (art. 286 do Código Civil). Na venda, a cessão é formalizada por contrato e comunicada no processo.',
+  },
+  {
+    q: 'Quem atua no processo na recuperação em parceria?',
+    a: 'Um escritório de advocacia parceiro entra no cumprimento de sentença junto com você, por substabelecimento com reserva. Os honorários são divididos entre advogados: 30% do que for efetivamente recebido ficam com o escritório parceiro, e o restante é seu.',
+  },
+  {
+    q: 'Preciso pagar alguma coisa?',
+    a: 'Não. A análise é gratuita. Na parceria, a remuneração só existe se houver recebimento. Na venda, quem paga somos nós.',
+  },
+  {
+    q: 'E se o devedor não tiver bens aparentes?',
+    a: 'É justamente o tipo de caso que analisamos. Se não enxergarmos um caminho de recuperação, dizemos isso com clareza na resposta, dentro do mesmo prazo de 5 dias.',
+  },
+  {
+    q: 'A parte contrária tem justiça gratuita. Ainda dá para cobrar?',
+    a: 'Muitas vezes, sim. A gratuidade não extingue os honorários: eles ficam com a exigibilidade suspensa por 5 anos depois do trânsito em julgado e podem ser cobrados se ficar demonstrado que a falta de recursos deixou de existir (art. 98, § 3º, do CPC). A investigação patrimonial serve justamente para reunir essa prova. Como o prazo corre, quanto antes a análise, melhor.',
+  },
+  {
+    q: 'Tenho muitos processos. Vocês analisam em lote?',
+    a: 'Sim. Escritórios de contencioso de massa podem enviar a carteira em planilha. A análise é feita em lote, e a proposta pode cobrir a carteira inteira ou só os créditos com melhor perspectiva.',
+  },
+  {
+    q: 'Que honorários vocês analisam?',
+    a: 'Honorários fixados em sentença ou acórdão contra pessoas físicas ou empresas, com ou sem cumprimento de sentença iniciado, inclusive depois de tentativas de penhora sem sucesso ou com a exigibilidade suspensa por justiça gratuita. Créditos contra o poder público são avaliados caso a caso.',
+  },
+  {
+    q: 'O devedor fica sabendo da análise?',
+    a: 'Não. Os dados enviados são usados apenas para a análise, e nenhum contato com o devedor é feito sem a sua autorização.',
+  },
+];
+
+const jsonLd = [
+  breadcrumb([
+    { name: 'Início', url: SITE + '/' },
+    { name: 'Honorários de sucumbência', url: SITE + PATH },
+  ]),
+  service(
+    'pt',
+    'Compra e recuperação de honorários de sucumbência',
+    'Proposta de aquisição de honorários de sucumbência ou recuperação em parceria com escritório de advocacia, com remuneração só no êxito.',
+    SITE + PATH,
+  ),
+  faqPage(faq),
+];
+
+// Rede de pontos do fundo do topo (determinística)
+let seed = 19;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const pts = Array.from({ length: 40 }, () => ({ x: rnd() * 1600, y: rnd() * 760 }));
+const links: [number, number, number, number][] = [];
+pts.forEach((a, i) => {
+  pts.slice(i + 1).forEach((b) => {
+    if (Math.hypot(a.x - b.x, a.y - b.y) < 200) links.push([a.x, a.y, b.x, b.y]);
+  });
+});
+
+const steps = [
+  { id: 'credito', label: 'O crédito' },
+  { id: 'devedor', label: 'O devedor' },
+  { id: 'modalidade', label: 'Como prefere receber' },
+  { id: 'dados', label: 'Seus dados' },
+];
+---
+
+<Base lang="pt" title={title} description={description} path={PATH} jsonLd={jsonLd}>
+  <section class="hero">
+    <div class="hero__bg" aria-hidden="true">
+      <svg class="hero__net" viewBox="0 0 1600 760" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <g class="hero__links">
+          {links.map(([x1, y1, x2, y2]) => <line x1={x1.toFixed(0)} y1={y1.toFixed(0)} x2={x2.toFixed(0)} y2={y2.toFixed(0)} />)}
+        </g>
+        <g class="hero__pts">
+          {pts.map((p, i) => <circle cx={p.x.toFixed(0)} cy={p.y.toFixed(0)} r={i % 6 === 0 ? 2.6 : 1.6} />)}
+        </g>
+      </svg>
+    </div>
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <p class="hero__kicker">Para advogados</p>
+        <h1>Honorários de sucumbência não precisam ficar parados</h1>
+        <p class="lede">
+          Envie o processo. Analisamos o devedor e, em até 5 dias, você recebe uma proposta: vender o crédito à vista ou
+          recuperá-lo em parceria, pagando só se receber.
+        </p>
+        <div class="actions">
+          <a class="btn" href="#enviar">Enviar meus honorários</a>
+          <a class="link-strong" href="#como-funciona">Como funciona</a>
+        </div>
+      </div>
+
+      <div class="panel" aria-hidden="true">
+        <div class="panel__top">
+          <span class="panel__dots"><i></i><i></i><i></i></span>
+          <span class="panel__tag">Exemplo de análise</span>
+        </div>
+        <dl class="panel__data">
+          <div><dt>Processo</dt><dd class="mono">1004871-22.2021.8.26.0100</dd></div>
+          <div><dt>Honorários fixados</dt><dd>R$ 48.300,00</dd></div>
+          <div><dt>Devedor</dt><dd>Pessoa jurídica</dd></div>
+        </dl>
+        <ol class="panel__status">
+          <li class="is-done"><span>Dados recebidos</span><small>dia 1</small></li>
+          <li class="is-done"><span>Devedor analisado</span><small>dia 3</small></li>
+          <li class="is-now"><span>Proposta enviada</span><small>até o dia 5</small></li>
+        </ol>
+        <div class="panel__offer">
+          <div><small>Venda à vista</small><strong>Proposta de compra</strong></div>
+          <div><small>Parceria</small><strong>30% só no êxito</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section options" aria-labelledby="formas">
+    <div class="wrap">
+      <h2 id="formas">Duas formas de transformar honorários em dinheiro</h2>
+      <div class="options__grid">
+        <article class="option">
+          <h3>Venda do crédito</h3>
+          <p class="option__lead">Você recebe à vista e encerra o assunto.</p>
+          <p class="muted">
+            Fazemos uma proposta de aquisição dos honorários. Aceita a proposta, a cessão é formalizada por contrato e o
+            valor é pago na assinatura. Daí em diante, o risco e a cobrança são nossos.
+          </p>
+          <ul>
+            <li>Pagamento à vista</li>
+            <li>Sem custo de análise</li>
+            <li>Você não precisa mais acompanhar o processo</li>
+          </ul>
+        </article>
+        <article class="option option--feature">
+          <h3>Recuperação em parceria</h3>
+          <p class="option__lead">Você mantém o crédito e fica com a maior parte.</p>
+          <p class="option__figure"><strong>30%</strong><span>do valor efetivamente recebido, só no êxito</span></p>
+          <p>
+            Mapeamos o patrimônio do devedor e os meios de recuperação. Um escritório de advocacia parceiro atua com você no
+            cumprimento de sentença, e os honorários são divididos entre advogados.
+          </p>
+          <ul>
+            <li>Nada a adiantar</li>
+            <li>Se nada for recebido, nada é devido</li>
+            <li>Você acompanha cada passo</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ink free" aria-labelledby="gratuidade">
+    <div class="wrap free__grid">
+      <div>
+        <h2 id="gratuidade">O devedor tem justiça gratuita? A cobrança está suspensa, não perdida.</h2>
+      </div>
+      <div class="free__text">
+        <p>
+          Muitos advogados desistem dos honorários quando a parte contrária é beneficiária da gratuidade. Mas a lei só
+          suspende a cobrança: por 5 anos depois do trânsito em julgado, os honorários podem ser executados se ficar
+          demonstrado que a falta de recursos deixou de existir (art. 98, § 3º, do CPC).
+        </p>
+        <p>
+          Essa prova vem de investigação patrimonial: imóveis, veículos, participações em empresas, movimentação
+          incompatível com a alegada falta de recursos. Já revertemos gratuidade dessa forma e transformamos honorários
+          dados como perdidos em crédito cobrável.
+        </p>
+        <p class="free__alert">O prazo de 5 anos corre. Se o seu caso é assim, envie agora.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section audience" aria-labelledby="para-quem">
+    <div class="wrap">
+      <h2 id="para-quem">Um caso ou uma carteira inteira</h2>
+      <div class="audience__grid">
+        <div>
+          <h3>Advogados e pequenos escritórios</h3>
+          <p class="muted">
+            Tem um ou outro processo com honorários sem pagamento? Envie caso a caso. Cada crédito recebe análise e
+            resposta próprias.
+          </p>
+        </div>
+        <div>
+          <h3>Escritórios de contencioso de massa</h3>
+          <p class="muted">
+            Centenas de processos com sucumbência a receber? Envie a carteira em planilha. Analisamos em lote e
+            apresentamos proposta para a carteira inteira ou para os créditos com melhor perspectiva.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper" id="como-funciona" aria-labelledby="funciona">
+    <div class="wrap">
+      <h2 id="funciona">Como funciona</h2>
+      <ol class="how">
+        <li>
+          <h3>Envie os dados</h3>
+          <p class="muted">Número do processo, valor aproximado e quem é o devedor. Para carteiras, um exemplo e o valor total; a planilha vem depois.</p>
+        </li>
+        <li>
+          <h3>Analisamos o devedor</h3>
+          <p class="muted">Levantamos patrimônio, histórico processual e os caminhos reais de recuperação do crédito.</p>
+        </li>
+        <li>
+          <h3>Resposta em até 5 dias</h3>
+          <p class="muted">Você recebe uma proposta de compra, de parceria, ou a explicação de por que não seguimos.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section send" id="enviar" aria-labelledby="enviar-titulo">
+    <div class="wrap">
+      <div class="send__head">
+        <h2 id="enviar-titulo">Envie seus honorários para análise</h2>
+        <p class="muted">Gratuito e sigiloso. Resposta em até 5 dias no e-mail informado.</p>
+      </div>
+
+      <div class="app">
+        <ol class="app__rail" aria-label="Etapas">
+          {
+            steps.map((s, i) => (
+              <li data-rail={i}>
+                <span class="app__num">{i + 1}</span>
+                <span>{s.label}</span>
+              </li>
+            ))
+          }
+        </ol>
+
+        <form class="app__form" method="post" action="/api/honorarios.php" novalidate>
+          <input type="hidden" name="lang" value="pt" />
+          <div class="hp" aria-hidden="true">
+            <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+          </div>
+
+          <fieldset class="step" data-step="0">
+            <legend>O crédito</legend>
+            <div class="choice choice--2" role="radiogroup" aria-label="Quantos processos">
+              <label class="pick">
+                <input type="radio" name="volume" value="Um processo" required checked />
+                <span><strong>Um processo</strong><small>Análise caso a caso</small></span>
+              </label>
+              <label class="pick">
+                <input type="radio" name="volume" value="Carteira de processos" />
+                <span><strong>Vários processos</strong><small>Carteira para análise em lote</small></span>
+              </label>
+            </div>
+            <p class="lote-hint" data-lote hidden>
+              Informe um dos processos como exemplo e o valor total aproximado. Na resposta, pedimos a planilha completa.
+            </p>
+            <label class="field">
+              <span data-label-proc>Número do processo</span>
+              <input
+                type="text"
+                name="processo"
+                required
+                inputmode="numeric"
+                placeholder="0000000-00.0000.0.00.0000"
+                maxlength="30"
+                pattern="[0-9.\-\s]{20,30}"
+                aria-describedby="proc-hint"
+              />
+              <small id="proc-hint">Numeração única do CNJ (20 dígitos).</small>
+            </label>
+            <label class="field">
+              <span data-label-valor>Valor aproximado dos honorários</span>
+              <input type="text" name="valor" required inputmode="decimal" placeholder="R$" maxlength="40" />
+            </label>
+            <label class="field">
+              <span>Em que fase está a cobrança?</span>
+              <select name="fase" required>
+                <option value="">Selecione</option>
+                <option>Honorários fixados, cobrança ainda não iniciada</option>
+                <option>Cumprimento de sentença em andamento</option>
+                <option>Penhora tentada sem sucesso</option>
+                <option>Processo suspenso ou arquivado por falta de bens</option>
+                <option>Devedor com justiça gratuita (cobrança suspensa)</option>
+                <option>Fases variadas (carteira)</option>
+              </select>
+            </label>
+          </fieldset>
+
+          <fieldset class="step" data-step="1">
+            <legend>O devedor</legend>
+            <div class="choice choice--2" role="radiogroup" aria-label="Tipo de devedor">
+              <label class="pick">
+                <input type="radio" name="tipo_devedor" value="Pessoa jurídica" required />
+                <span><strong>Empresa</strong><small>Pessoa jurídica</small></span>
+              </label>
+              <label class="pick">
+                <input type="radio" name="tipo_devedor" value="Pessoa física" />
+                <span><strong>Pessoa física</strong><small>Inclui sócios e avalistas</small></span>
+              </label>
+            </div>
+            <label class="field">
+              <span>Nome do devedor <em>(opcional)</em></span>
+              <input type="text" name="devedor" maxlength="160" />
+            </label>
+            <label class="field">
+              <span>Algo que devemos saber? <em>(opcional)</em></span>
+              <textarea name="observacoes" rows="4" maxlength="3000" placeholder="Ex.: bens já pesquisados, acordos anteriores, outros credores."></textarea>
+            </label>
+          </fieldset>
+
+          <fieldset class="step" data-step="2">
+            <legend>Como prefere receber</legend>
+            <div class="choice">
+              <label class="pick">
+                <input type="radio" name="modalidade" value="Venda do crédito" required />
+                <span><strong>Venda do crédito</strong><small>Proposta de compra, pagamento à vista</small></span>
+              </label>
+              <label class="pick">
+                <input type="radio" name="modalidade" value="Recuperação em parceria" />
+                <span><strong>Recuperação em parceria</strong><small>30% do que for recebido, só no êxito</small></span>
+              </label>
+              <label class="pick">
+                <input type="radio" name="modalidade" value="Quero avaliar as duas" />
+                <span><strong>Quero avaliar as duas</strong><small>Mandamos as duas propostas, quando couberem</small></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="3">
+            <legend>Seus dados</legend>
+            <div class="row">
+              <label class="field">
+                <span>Nome</span>
+                <input type="text" name="name" required autocomplete="name" maxlength="120" />
+              </label>
+              <label class="field">
+                <span>OAB (número e UF)</span>
+                <input type="text" name="oab" required placeholder="123.456/SP" maxlength="30" />
+              </label>
+            </div>
+            <div class="row">
+              <label class="field">
+                <span>E-mail</span>
+                <input type="email" name="email" required autocomplete="email" maxlength="160" />
+              </label>
+              <label class="field">
+                <span>WhatsApp <em>(opcional)</em></span>
+                <input type="tel" name="phone" autocomplete="tel" maxlength="40" />
+              </label>
+            </div>
+            <label class="check">
+              <input type="checkbox" name="consent" value="yes" required />
+              <span>
+                Concordo com o uso destes dados para a análise do crédito, nos termos da
+                <a href={pathFor('privacy', 'pt')}>política de privacidade</a>.
+              </span>
+            </label>
+          </fieldset>
+
+          <p class="form__error" role="alert" hidden></p>
+
+          <div class="app__nav">
+            <button class="btn btn--ghost" type="button" data-back hidden>Voltar</button>
+            <button class="btn" type="button" data-next hidden>Continuar</button>
+            <button class="btn" type="submit" data-submit>Enviar para análise</button>
+          </div>
+        </form>
+
+        <div class="app__done" hidden tabindex="-1">
+          <h3>Recebemos seus honorários para análise</h3>
+          <p>Você terá uma resposta em até 5 dias no e-mail informado. Se precisarmos de algum documento, pedimos por lá.</p>
+        </div>
+      </div>
+
+      <p class="note">
+        A Poursuite não presta serviços jurídicos. Na recuperação em parceria, a atuação no processo fica a cargo de escritório
+        de advocacia parceiro, em conjunto com o advogado titular dos honorários.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="wrap">
+      <Faq title="Perguntas frequentes" items={faq} />
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.app__form');
+  if (form) {
+    const app = form.closest('.app') as HTMLElement;
+    const steps = Array.from(form.querySelectorAll<HTMLFieldSetElement>('.step'));
+    const rail = Array.from(app.querySelectorAll<HTMLElement>('[data-rail]'));
+    const back = form.querySelector<HTMLButtonElement>('[data-back]')!;
+    const next = form.querySelector<HTMLButtonElement>('[data-next]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const err = form.querySelector<HTMLElement>('.form__error')!;
+    const done = app.querySelector<HTMLElement>('.app__done')!;
+    let current = 0;
+
+    app.classList.add('is-wizard');
+
+    const lote = form.querySelector<HTMLElement>('[data-lote]')!;
+    const labelProc = form.querySelector<HTMLElement>('[data-label-proc]')!;
+    const labelValor = form.querySelector<HTMLElement>('[data-label-valor]')!;
+    form.querySelectorAll<HTMLInputElement>('input[name=volume]').forEach((r) =>
+      r.addEventListener('change', () => {
+        const many = r.value !== 'Um processo' && r.checked;
+        lote.hidden = !many;
+        labelProc.textContent = many ? 'Número de um dos processos (exemplo)' : 'Número do processo';
+        labelValor.textContent = many ? 'Valor total aproximado da carteira' : 'Valor aproximado dos honorários';
+      }),
+    );
+
+    const show = (i: number, focus = true) => {
+      current = i;
+      steps.forEach((s, j) => (s.hidden = j !== i));
+      rail.forEach((r, j) => {
+        r.classList.toggle('is-done', j < i);
+        r.classList.toggle('is-now', j === i);
+        if (j === i) r.setAttribute('aria-current', 'step');
+        else r.removeAttribute('aria-current');
+      });
+      back.hidden = i === 0;
+      next.hidden = i === steps.length - 1;
+      submit.hidden = i !== steps.length - 1;
+      err.hidden = true;
+      if (focus) steps[i].querySelector<HTMLElement>('input:not([type=hidden]), select, textarea')?.focus();
+    };
+
+    const valid = (i: number) => {
+      const fields = Array.from(steps[i].querySelectorAll<HTMLInputElement>('input, select, textarea'));
+      for (const f of fields) {
+        if (!f.checkValidity()) {
+          f.reportValidity();
+          return false;
+        }
+      }
+      return true;
+    };
+
+    next.addEventListener('click', () => valid(current) && show(current + 1));
+    back.addEventListener('click', () => show(current - 1));
+    form.addEventListener('keydown', (e) => {
+      const target = e.target as HTMLElement;
+      if (e.key === 'Enter' && target.tagName !== 'TEXTAREA' && current < steps.length - 1) {
+        e.preventDefault();
+        next.click();
+      }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!valid(current)) return;
+      err.hidden = true;
+      submit.disabled = true;
+      submit.textContent = 'Enviando...';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.hidden = true;
+        rail.forEach((r) => {
+          r.classList.add('is-done');
+          r.classList.remove('is-now');
+        });
+        done.hidden = false;
+        done.focus();
+      } catch {
+        err.textContent =
+          'Não foi possível enviar agora. Tente de novo em instantes ou escreva para contato@poursuite.com.br.';
+        err.hidden = false;
+        submit.disabled = false;
+        submit.textContent = 'Enviar para análise';
+      }
+    });
+
+    show(0, false);
+  }
+</script>
+
+<style>
+  /* Topo escuro, no mesmo padrão da página inicial */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+    color: #e9efee;
+    padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  }
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .hero__bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(143, 211, 203, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(143, 211, 203, 0.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 75% 85% at 70% 45%, #000 20%, transparent 75%);
+    mask-image: radial-gradient(ellipse 75% 85% at 70% 45%, #000 20%, transparent 75%);
+  }
+  .hero__net {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.3) 40%, #000 75%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.3) 40%, #000 75%);
+  }
+  .hero__links line {
+    stroke: rgba(143, 211, 203, 0.15);
+    stroke-width: 1;
+  }
+  .hero__pts circle {
+    fill: rgba(143, 211, 203, 0.45);
+  }
+  .hero__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: center;
+  }
+  .hero__kicker {
+    color: #8fd3cb;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    color: var(--white);
+    max-width: 12em;
+  }
+  .hero .lede {
+    margin-top: 1.5rem;
+    color: #c3d0ce;
+    max-width: 31em;
+  }
+  .hero .actions {
+    margin-top: 2.25rem;
+  }
+  .hero .btn {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--ink);
+  }
+  .hero .btn:hover {
+    background: var(--white);
+    border-color: var(--white);
+  }
+  .hero .link-strong {
+    color: var(--white);
+  }
+  .hero .link-strong:hover {
+    color: #8fd3cb;
+  }
+
+  /* Painel de exemplo, com cara de aplicativo */
+  .panel {
+    background: #1c2527;
+    border: 1px solid var(--line-dark);
+    border-radius: 6px;
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7);
+    font-size: 0.95rem;
+  }
+  .panel__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--line-dark);
+  }
+  .panel__dots {
+    display: flex;
+    gap: 6px;
+  }
+  .panel__dots i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #3a4648;
+  }
+  .panel__tag {
+    font-size: 0.8rem;
+    color: #8a9a9b;
+  }
+  .panel__data {
+    margin: 0;
+    padding: 1.1rem 1.25rem 0.4rem;
+  }
+  .panel__data div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px dashed #2f3a3c;
+  }
+  .panel__data dt {
+    color: #8a9a9b;
+  }
+  .panel__data dd {
+    margin: 0;
+    color: var(--white);
+    font-weight: 600;
+    text-align: right;
+  }
+  .mono {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+  }
+  .panel__status {
+    list-style: none;
+    margin: 0;
+    padding: 0.9rem 1.25rem 0.6rem;
+  }
+  .panel__status li {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    padding: 0.45rem 0 0.45rem 1.6rem;
+    color: #c3d0ce;
+  }
+  .panel__status li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 0.75rem;
+    height: 0.75rem;
+    margin-top: -0.375rem;
+    border-radius: 50%;
+    border: 2px solid var(--teal);
+  }
+  .panel__status li.is-done::before {
+    background: var(--teal);
+  }
+  .panel__status li.is-now::before {
+    box-shadow: 0 0 0 4px rgba(67, 163, 154, 0.25);
+  }
+  .panel__status li.is-now span {
+    color: var(--white);
+    font-weight: 600;
+  }
+  .panel__status small {
+    color: #8a9a9b;
+  }
+  .panel__offer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--line-dark);
+  }
+  .panel__offer div {
+    padding: 0.9rem 1.25rem 1.1rem;
+  }
+  .panel__offer div + div {
+    border-left: 1px solid var(--line-dark);
+  }
+  .panel__offer small {
+    display: block;
+    color: #8a9a9b;
+    font-size: 0.8rem;
+  }
+  .panel__offer strong {
+    color: #8fd3cb;
+  }
+
+  /* Duas formas */
+  .options__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin-top: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid var(--ink);
+  }
+  .option {
+    padding: 2rem clamp(1.5rem, 3vw, 2.75rem) 2.25rem 0;
+  }
+  .option--feature {
+    padding-left: clamp(1.5rem, 3vw, 2.75rem);
+    padding-right: clamp(1.5rem, 3vw, 2.75rem);
+    background: var(--mist);
+  }
+  .option h3 {
+    font-family: var(--serif);
+    font-size: var(--step-2);
+  }
+  .option__lead {
+    margin-top: 0.5rem;
+    font-weight: 600;
+    color: var(--teal-deep);
+  }
+  .option p:not(.option__lead) {
+    margin-top: 1rem;
+  }
+  .option__figure {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+  .option__figure strong {
+    font-family: var(--serif);
+    font-size: 3.2rem;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .option__figure span {
+    color: var(--ink-2);
+    max-width: 14em;
+    line-height: 1.35;
+  }
+  .option ul {
+    margin: 1.25rem 0 0;
+    padding-left: 1.1em;
+  }
+  .option li + li {
+    margin-top: 0.35em;
+  }
+  .option li::marker {
+    color: var(--teal);
+  }
+
+  /* Gratuidade */
+  .free__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 2rem clamp(2.5rem, 6vw, 5rem);
+    align-items: start;
+  }
+  .free h2 {
+    color: var(--white);
+  }
+  .free__text {
+    color: #c3d0ce;
+    max-width: 38rem;
+  }
+  .free__alert {
+    color: #8fd3cb;
+    font-weight: 600;
+  }
+
+  /* Para quem */
+  .audience__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem clamp(2rem, 5vw, 4rem);
+    margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  }
+  .audience__grid > div {
+    border-top: 1px solid var(--ink);
+    padding-top: 1.25rem;
+  }
+  .audience__grid p {
+    margin-top: 0.6rem;
+    max-width: 30rem;
+  }
+  .lote-hint {
+    margin: -0.5rem 0 1.25rem;
+    padding: 0.75rem 1rem;
+    background: var(--mist);
+    font-size: 0.93rem;
+    color: var(--ink-2);
+  }
+
+  /* Como funciona */
+  .how {
+    list-style: none;
+    counter-reset: how;
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .how li {
+    counter-increment: how;
+    border-top: 2px solid var(--teal);
+    padding-top: 1.25rem;
+  }
+  .how li::before {
+    content: counter(how);
+    display: block;
+    font: 600 1.6rem/1 var(--serif);
+    color: var(--teal-deep);
+    margin-bottom: 0.75rem;
+  }
+  .how p {
+    margin-top: 0.5rem;
+  }
+
+  /* Formulário em etapas */
+  .send__head p {
+    margin-top: 0.75rem;
+  }
+  .app {
+    margin-top: clamp(2rem, 4vw, 2.75rem);
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--white);
+    box-shadow: 0 24px 48px -36px rgba(20, 27, 29, 0.45);
+  }
+  .app__rail {
+    list-style: none;
+    margin: 0;
+    padding: 1.75rem 1.25rem;
+    background: var(--paper);
+    border-right: 1px solid var(--line);
+    border-radius: 6px 0 0 6px;
+  }
+  .app__rail li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0;
+    color: var(--slate);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .app__num {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    border: 1.5px solid #b8c4c2;
+    font-size: 0.85rem;
+  }
+  .app__rail li.is-now {
+    color: var(--ink);
+  }
+  .app__rail li.is-now .app__num {
+    border-color: var(--teal-deep);
+    background: var(--teal-deep);
+    color: var(--white);
+  }
+  .app__rail li.is-done .app__num {
+    border-color: var(--teal);
+    background: var(--teal);
+    color: var(--ink);
+  }
+  .app__form,
+  .app__done {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .app__done h3 {
+    font-family: var(--serif);
+    font-size: var(--step-2);
+  }
+  .app__done p {
+    margin-top: 0.75rem;
+    color: var(--ink-2);
+  }
+  .step {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  .step + .step {
+    margin-top: 2rem;
+  }
+  .is-wizard .step + .step {
+    margin-top: 0;
+  }
+  legend {
+    padding: 0;
+    margin-bottom: 1.25rem;
+    font: 600 var(--step-2) / 1.2 var(--serif);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 1.25rem;
+  }
+  .field {
+    display: block;
+    margin-bottom: 1.25rem;
+  }
+  .field > span {
+    display: block;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
+  }
+  .field em {
+    font-style: normal;
+    font-weight: 400;
+    color: var(--slate);
+  }
+  input[type='text'],
+  input[type='email'],
+  input[type='tel'],
+  select,
+  textarea {
+    width: 100%;
+    padding: 0.75rem 0.85rem;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--white);
+    border: 1.5px solid #b8c4c2;
+    border-radius: 3px;
+  }
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--teal-deep);
+    box-shadow: 0 0 0 3px rgba(67, 163, 154, 0.25);
+  }
+  textarea {
+    resize: vertical;
+  }
+  small {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--slate);
+    font-size: 0.88rem;
+  }
+  .choice {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .choice--2 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pick {
+    position: relative;
+    display: block;
+    cursor: pointer;
+  }
+  .pick input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    cursor: pointer;
+  }
+  .pick span {
+    display: block;
+    padding: 1rem 1.1rem 1rem 3rem;
+    border: 1.5px solid #b8c4c2;
+    border-radius: 4px;
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+  .pick span::before {
+    content: '';
+    position: absolute;
+    left: 1.1rem;
+    top: 1.2rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    border: 1.5px solid #8a9a9b;
+    background: var(--white);
+  }
+  .pick strong {
+    display: block;
+  }
+  .pick small {
+    margin-top: 0.15rem;
+  }
+  .pick:hover span {
+    border-color: var(--teal);
+  }
+  .pick input:checked + span {
+    border-color: var(--teal-deep);
+    background: #f1f8f7;
+  }
+  .pick input:checked + span::before {
+    border-color: var(--teal-deep);
+    box-shadow: inset 0 0 0 4px var(--white);
+    background: var(--teal-deep);
+  }
+  .pick input:focus-visible + span {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+  }
+  .check {
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+    margin: 0.5rem 0 0.5rem;
+    font-size: 0.93rem;
+    color: var(--ink-2);
+  }
+  .check input {
+    margin-top: 0.25rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--teal-deep);
+    flex: none;
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+  }
+  .form__error {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    border-left: 3px solid #b3261e;
+    background: #fbeeed;
+    color: #7a1a14;
+  }
+  .app__nav {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .app__nav [data-back] {
+    margin-right: auto;
+  }
+  .app__nav [hidden] {
+    display: none;
+  }
+  .note {
+    margin-top: 1.5rem;
+    max-width: 52rem;
+    font-size: 0.9rem;
+    color: var(--slate);
+  }
+
+  @media (max-width: 900px) {
+    .hero__grid,
+    .options__grid,
+    .free__grid,
+    .audience__grid {
+      grid-template-columns: 1fr;
+    }
+    .option {
+      padding-right: 0;
+    }
+    .option--feature {
+      margin-inline: calc(var(--gutter) * -1);
+      padding-inline: var(--gutter);
+    }
+    .how {
+      grid-template-columns: 1fr;
+    }
+    .app {
+      grid-template-columns: 1fr;
+    }
+    .app__rail {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding: 1rem 1.25rem;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+      border-radius: 6px 6px 0 0;
+    }
+    .app__rail li {
+      padding: 0;
+      white-space: nowrap;
+    }
+    .app__rail li:not(.is-now) span:not(.app__num) {
+      display: none;
+    }
+  }
+  @media (max-width: 560px) {
+    .row,
+    .choice--2 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

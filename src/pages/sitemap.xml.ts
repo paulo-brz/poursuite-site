@@ -15,6 +15,7 @@ export function GET() {
     }
   }
 
+  entries.push(`  <url>\n    <loc>${SITE}/honorarios-de-sucumbencia/</loc>\n    <lastmod>${today}</lastmod>\n  </url>`);
   entries.push(`  <url>\n    <loc>${SITE}/conteudos/</loc>\n    <lastmod>${today}</lastmod>\n  </url>`);
   for (const a of ARTICLES) {
     entries.push(`  <url>\n    <loc>${SITE}/conteudos/${a.slug}/</loc>\n    <lastmod>${a.updated ?? a.date}</lastmod>\n  </url>`);

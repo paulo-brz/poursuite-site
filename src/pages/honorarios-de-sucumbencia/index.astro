@@ -92,82 +92,48 @@ const steps = [
         </g>
       </svg>
     </div>
-    <div class="wrap hero__grid">
-      <div class="hero__text">
-        <p class="hero__kicker">Para advogados</p>
-        <h1>Honorários de sucumbência não precisam ficar parados</h1>
-        <p class="lede">
-          Envie o processo. Analisamos o devedor e, em até 5 dias, você recebe uma proposta: vender o crédito à vista ou
-          recuperá-lo em parceria, pagando só se receber.
-        </p>
-        <div class="actions">
-          <a class="btn" href="#enviar">Enviar meus honorários</a>
-          <a class="link-strong" href="#como-funciona">Como funciona</a>
-        </div>
+    <div class="wrap hero__inner">
+      <p class="hero__kicker">Para advogados</p>
+      <h1>Honorários de sucumbência sem pagamento? Venda ou recupere.</h1>
+      <p class="lede">Escolha o caminho. Analisamos o devedor e respondemos em até 5 dias, sem custo de análise.</p>
+
+      <div class="deal">
+        <article class="deal__box deal__box--sell">
+          <p class="deal__tag">Venda</p>
+          <h2>Venda seus honorários</h2>
+          <p class="deal__big">Dinheiro à vista</p>
+          <ul>
+            <li>Proposta de compra em até 5 dias</li>
+            <li>Pagamento na assinatura da cessão</li>
+            <li>O risco e a cobrança passam a ser nossos</li>
+          </ul>
+          <a class="btn deal__cta" href="#enviar" data-pick="Venda do crédito">Quero vender meus honorários</a>
+        </article>
+
+        <article class="deal__box deal__box--partner">
+          <p class="deal__tag">Parceria</p>
+          <h2>Recupere em parceria</h2>
+          <p class="deal__big"><strong>30%</strong> só no êxito</p>
+          <ul>
+            <li>Nada a adiantar: se não receber, não paga</li>
+            <li>Mapeamos o patrimônio do devedor</li>
+            <li>Escritório parceiro atua com você no processo</li>
+          </ul>
+          <a class="btn deal__cta" href="#enviar" data-pick="Recuperação em parceria">Quero recuperar em parceria</a>
+        </article>
       </div>
 
-      <div class="panel" aria-hidden="true">
-        <div class="panel__top">
-          <span class="panel__dots"><i></i><i></i><i></i></span>
-          <span class="panel__tag">Exemplo de análise</span>
-        </div>
-        <dl class="panel__data">
-          <div><dt>Processo</dt><dd class="mono">1004871-22.2021.8.26.0100</dd></div>
-          <div><dt>Honorários fixados</dt><dd>R$ 48.300,00</dd></div>
-          <div><dt>Devedor</dt><dd>Pessoa jurídica</dd></div>
-        </dl>
-        <ol class="panel__status">
-          <li class="is-done"><span>Dados recebidos</span><small>dia 1</small></li>
-          <li class="is-done"><span>Devedor analisado</span><small>dia 3</small></li>
-          <li class="is-now"><span>Proposta enviada</span><small>até o dia 5</small></li>
-        </ol>
-        <div class="panel__offer">
-          <div><small>Venda à vista</small><strong>Proposta de compra</strong></div>
-          <div><small>Parceria</small><strong>30% só no êxito</strong></div>
-        </div>
-      </div>
+      <p class="hero__foot">
+        <span>Devedor com justiça gratuita? <a href="#gratuidade">A cobrança pode ser retomada.</a></span>
+        <span>Um processo ou uma carteira inteira: <a href="#para-quem">analisamos os dois.</a></span>
+      </p>
     </div>
   </section>
 
-  <section class="section options" aria-labelledby="formas">
-    <div class="wrap">
-      <h2 id="formas">Duas formas de transformar honorários em dinheiro</h2>
-      <div class="options__grid">
-        <article class="option">
-          <h3>Venda do crédito</h3>
-          <p class="option__lead">Você recebe à vista e encerra o assunto.</p>
-          <p class="muted">
-            Fazemos uma proposta de aquisição dos honorários. Aceita a proposta, a cessão é formalizada por contrato e o
-            valor é pago na assinatura. Daí em diante, o risco e a cobrança são nossos.
-          </p>
-          <ul>
-            <li>Pagamento à vista</li>
-            <li>Sem custo de análise</li>
-            <li>Você não precisa mais acompanhar o processo</li>
-          </ul>
-        </article>
-        <article class="option option--feature">
-          <h3>Recuperação em parceria</h3>
-          <p class="option__lead">Você mantém o crédito e fica com a maior parte.</p>
-          <p class="option__figure"><strong>30%</strong><span>do valor efetivamente recebido, só no êxito</span></p>
-          <p>
-            Mapeamos o patrimônio do devedor e os meios de recuperação. Um escritório de advocacia parceiro atua com você no
-            cumprimento de sentença, e os honorários são divididos entre advogados.
-          </p>
-          <ul>
-            <li>Nada a adiantar</li>
-            <li>Se nada for recebido, nada é devido</li>
-            <li>Você acompanha cada passo</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--ink free" aria-labelledby="gratuidade">
+  <section class="section section--mist free" id="gratuidade" aria-labelledby="gratuidade-titulo">
     <div class="wrap free__grid">
       <div>
-        <h2 id="gratuidade">O devedor tem justiça gratuita? A cobrança está suspensa, não perdida.</h2>
+        <h2 id="gratuidade-titulo">O devedor tem justiça gratuita? A cobrança está suspensa, não perdida.</h2>
       </div>
       <div class="free__text">
         <p>
@@ -185,9 +151,9 @@ const steps = [
     </div>
   </section>
 
-  <section class="section audience" aria-labelledby="para-quem">
+  <section class="section audience" id="para-quem" aria-labelledby="para-quem-titulo">
     <div class="wrap">
-      <h2 id="para-quem">Um caso ou uma carteira inteira</h2>
+      <h2 id="para-quem-titulo">Um caso ou uma carteira inteira</h2>
       <div class="audience__grid">
         <div>
           <h3>Advogados e pequenos escritórios</h3>
@@ -414,6 +380,14 @@ const steps = [
 
     app.classList.add('is-wizard');
 
+    document.querySelectorAll<HTMLAnchorElement>('[data-pick]').forEach((a) =>
+      a.addEventListener('click', () => {
+        const r = form.querySelector<HTMLInputElement>(`input[name=modalidade][value="${a.dataset.pick}"]`);
+        if (r) r.checked = true;
+        show(0, false);
+      }),
+    );
+
     const lote = form.querySelector<HTMLElement>('[data-lote]')!;
     const labelProc = form.querySelector<HTMLElement>('[data-label-proc]')!;
     const labelValor = form.querySelector<HTMLElement>('[data-label-valor]')!;
@@ -536,12 +510,8 @@ const steps = [
   .hero__pts circle {
     fill: rgba(143, 211, 203, 0.45);
   }
-  .hero__grid {
+  .hero__inner {
     position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: clamp(2.5rem, 6vw, 5rem);
-    align-items: center;
   }
   .hero__kicker {
     color: #8fd3cb;
@@ -550,194 +520,126 @@ const steps = [
   }
   .hero h1 {
     color: var(--white);
-    max-width: 12em;
+    max-width: 16em;
   }
   .hero .lede {
-    margin-top: 1.5rem;
+    margin-top: 1.25rem;
     color: #c3d0ce;
-    max-width: 31em;
+    max-width: 34em;
   }
-  .hero .actions {
-    margin-top: 2.25rem;
+
+  /* As duas caixas */
+  .deal {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(1rem, 2.5vw, 1.75rem);
+    margin-top: clamp(2.25rem, 4vw, 3rem);
   }
-  .hero .btn {
-    background: var(--teal);
-    border-color: var(--teal);
+  .deal__box {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.75rem, 3vw, 2.5rem);
+    border-radius: 6px;
+  }
+  .deal__box--sell {
+    background: var(--white);
     color: var(--ink);
   }
-  .hero .btn:hover {
-    background: var(--white);
-    border-color: var(--white);
-  }
-  .hero .link-strong {
-    color: var(--white);
-  }
-  .hero .link-strong:hover {
-    color: #8fd3cb;
-  }
-
-  /* Painel de exemplo, com cara de aplicativo */
-  .panel {
-    background: #1c2527;
-    border: 1px solid var(--line-dark);
-    border-radius: 6px;
-    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7);
-    font-size: 0.95rem;
-  }
-  .panel__top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.7rem 1rem;
-    border-bottom: 1px solid var(--line-dark);
-  }
-  .panel__dots {
-    display: flex;
-    gap: 6px;
-  }
-  .panel__dots i {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #3a4648;
-  }
-  .panel__tag {
-    font-size: 0.8rem;
-    color: #8a9a9b;
-  }
-  .panel__data {
-    margin: 0;
-    padding: 1.1rem 1.25rem 0.4rem;
-  }
-  .panel__data div {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.45rem 0;
-    border-bottom: 1px dashed #2f3a3c;
-  }
-  .panel__data dt {
-    color: #8a9a9b;
-  }
-  .panel__data dd {
-    margin: 0;
-    color: var(--white);
-    font-weight: 600;
-    text-align: right;
-  }
-  .mono {
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.01em;
-  }
-  .panel__status {
-    list-style: none;
-    margin: 0;
-    padding: 0.9rem 1.25rem 0.6rem;
-  }
-  .panel__status li {
-    position: relative;
-    display: flex;
-    justify-content: space-between;
-    padding: 0.45rem 0 0.45rem 1.6rem;
-    color: #c3d0ce;
-  }
-  .panel__status li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 50%;
-    width: 0.75rem;
-    height: 0.75rem;
-    margin-top: -0.375rem;
-    border-radius: 50%;
-    border: 2px solid var(--teal);
-  }
-  .panel__status li.is-done::before {
+  .deal__box--partner {
     background: var(--teal);
+    color: var(--ink);
   }
-  .panel__status li.is-now::before {
-    box-shadow: 0 0 0 4px rgba(67, 163, 154, 0.25);
-  }
-  .panel__status li.is-now span {
+  .deal__tag {
+    align-self: flex-start;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: var(--ink);
     color: var(--white);
-    font-weight: 600;
   }
-  .panel__status small {
-    color: #8a9a9b;
+  .deal__box h2 {
+    margin-top: 1.1rem;
+    font-size: var(--step-3);
+    color: var(--ink);
   }
-  .panel__offer {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    border-top: 1px solid var(--line-dark);
-  }
-  .panel__offer div {
-    padding: 0.9rem 1.25rem 1.1rem;
-  }
-  .panel__offer div + div {
-    border-left: 1px solid var(--line-dark);
-  }
-  .panel__offer small {
-    display: block;
-    color: #8a9a9b;
-    font-size: 0.8rem;
-  }
-  .panel__offer strong {
-    color: #8fd3cb;
-  }
-
-  /* Duas formas */
-  .options__grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0;
-    margin-top: clamp(2rem, 4vw, 3rem);
-    border-top: 1px solid var(--ink);
-  }
-  .option {
-    padding: 2rem clamp(1.5rem, 3vw, 2.75rem) 2.25rem 0;
-  }
-  .option--feature {
-    padding-left: clamp(1.5rem, 3vw, 2.75rem);
-    padding-right: clamp(1.5rem, 3vw, 2.75rem);
-    background: var(--mist);
-  }
-  .option h3 {
-    font-family: var(--serif);
-    font-size: var(--step-2);
-  }
-  .option__lead {
-    margin-top: 0.5rem;
-    font-weight: 600;
+  .deal__big {
+    margin-top: 0.6rem;
+    font: 600 clamp(1.6rem, 1.2rem + 1.6vw, 2.2rem) / 1.15 var(--serif);
     color: var(--teal-deep);
   }
-  .option p:not(.option__lead) {
-    margin-top: 1rem;
-  }
-  .option__figure {
-    display: flex;
-    align-items: baseline;
-    gap: 0.75rem;
-  }
-  .option__figure strong {
-    font-family: var(--serif);
-    font-size: 3.2rem;
-    line-height: 1;
+  .deal__box--partner .deal__big {
     color: var(--ink);
   }
-  .option__figure span {
-    color: var(--ink-2);
-    max-width: 14em;
-    line-height: 1.35;
+  .deal__big strong {
+    font-size: 1.6em;
+    line-height: 1;
+    margin-right: 0.15em;
   }
-  .option ul {
-    margin: 1.25rem 0 0;
-    padding-left: 1.1em;
+  .deal__box ul {
+    list-style: none;
+    margin: 1.5rem 0 2rem;
+    padding: 0;
+    border-top: 1px solid rgba(20, 27, 29, 0.15);
   }
-  .option li + li {
-    margin-top: 0.35em;
+  .deal__box li {
+    position: relative;
+    padding: 0.65rem 0 0.65rem 1.75rem;
+    border-bottom: 1px solid rgba(20, 27, 29, 0.15);
+    font-weight: 500;
   }
-  .option li::marker {
-    color: var(--teal);
+  .deal__box li::before {
+    content: '';
+    position: absolute;
+    left: 0.15rem;
+    top: 1.05rem;
+    width: 0.8rem;
+    height: 0.45rem;
+    border-left: 2px solid var(--teal-deep);
+    border-bottom: 2px solid var(--teal-deep);
+    transform: rotate(-45deg);
+  }
+  .deal__box--partner li::before {
+    border-color: var(--ink);
+  }
+  .deal__cta {
+    margin-top: auto;
+    width: 100%;
+    min-height: 3.5rem;
+    font-size: 1.05rem;
+  }
+  .hero .deal__box--sell .deal__cta {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--white);
+  }
+  .hero .deal__box--sell .deal__cta:hover {
+    background: var(--teal-deep);
+    border-color: var(--teal-deep);
+  }
+  .hero .deal__box--partner .deal__cta {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--white);
+  }
+  .hero .deal__box--partner .deal__cta:hover {
+    background: var(--white);
+    border-color: var(--white);
+    color: var(--ink);
+  }
+  .hero__foot {
+    margin-top: 1.75rem;
+    color: #c3d0ce;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+  }
+  .hero__foot a {
+    color: #8fd3cb;
+    font-weight: 600;
+  }
+  .hero__foot a:hover {
+    color: var(--white);
   }
 
   /* Gratuidade */
@@ -747,15 +649,12 @@ const steps = [
     gap: 2rem clamp(2.5rem, 6vw, 5rem);
     align-items: start;
   }
-  .free h2 {
-    color: var(--white);
-  }
   .free__text {
-    color: #c3d0ce;
+    color: var(--ink-2);
     max-width: 38rem;
   }
   .free__alert {
-    color: #8fd3cb;
+    color: var(--teal-deep);
     font-weight: 600;
   }
 
@@ -1047,18 +946,10 @@ const steps = [
   }
 
   @media (max-width: 900px) {
-    .hero__grid,
-    .options__grid,
+    .deal,
     .free__grid,
     .audience__grid {
       grid-template-columns: 1fr;
-    }
-    .option {
-      padding-right: 0;
-    }
-    .option--feature {
-      margin-inline: calc(var(--gutter) * -1);
-      padding-inline: var(--gutter);
     }
     .how {
       grid-template-columns: 1fr;
